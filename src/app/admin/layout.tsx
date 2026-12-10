@@ -15,7 +15,7 @@ const css = `
 
 export default function L({ children }: { children: React.ReactNode }) {
   return (
-    <Shell links={[["/admin","Dashboard"],["/admin/vendors","Vendors"],["/admin/outlets","Outlets"],["/admin/customers","Customers"],["/admin/offers","Offers"],["/admin/complaints","Complaints"],["/admin/payroll","Payroll"],["/admin/settings","Settings"],["/admin/admins","Admins"]]}>
+    <Shell links={[["/admin","Dashboard"],["/admin/vendors","Vendors"],["/admin/outlets","Outlets"],["/admin/customers","Customers"],["/admin/offers","Offers"],["/admin/complaints","Complaints"],["/admin/payroll","Payroll"],["/admin/settings","Settings"],["/admin/admins","Admins"],["/admin/notices","Notices"],["/admin/audit","Audit"]]}>
       <style>{css}</style>
       {children}
     </Shell>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import ThemeLoader, { applyTheme } from "@/shared/theme";
+import RoleGuard from "@/shared/guard";
 
 const css = `
 *{box-sizing:border-box}
@@ -96,7 +97,7 @@ export function Shell({ links, children }: { links: string[][]; children: React.
         </select>
         <button className="btn ghost sm" onClick={logout}>Logout</button>
       </nav>
-      <div className="wrap">{children}</div>
+      <RoleGuard><div className="wrap">{children}</div></RoleGuard>
     </>
   );
 }

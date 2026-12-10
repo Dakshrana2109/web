@@ -47,6 +47,9 @@ export default function VendorMenuPage() {
   const [dName, setDName] = useState("");
   const [dPrice, setDPrice] = useState("");
   const [dDesc, setDDesc] = useState("");
+  const [dImg, setDImg] = useState("");
+  const [dAdd, setDAdd] = useState("");
+  const [dVariants, setDVariants] = useState("");
   const [dCat, setDCat] = useState("");
   const [msg, setMsg] = useState("");
   const [bad, setBad] = useState(false);
@@ -70,7 +73,19 @@ export default function VendorMenuPage() {
       if (!c.some((x: any) => String(x.id) === dCat)) setDCat(c[0] ? String(c[0].id) : "");
     } catch (e) { err(e); }
   }
-  useEffect(() => { load(); }, [oid]);
+  useEffect(() => {
+    let dead = false;
+    (async () => {
+      try {
+        const c = (await api.get(`/vendor/outlets/${oid}/categories`)).data;
+        const d = (await api.get(`/vendor/outlets/${oid}/dishes`)).data;
+        if (dead) return;
+        setCats(c); setDishes(d);
+        setDCat((p) => (c.some((x: any) => String(x.id) === p) ? p : c[0] ? String(c[0].id) : ""));
+      } catch (e) { if (!dead) err(e); }
+    })();
+    return () => { dead = true; };
+  }, [oid]);
 
   async function addCat() {
     if (!catName.trim()) return;
@@ -81,8 +96,15 @@ export default function VendorMenuPage() {
     try {
       const body: any = { name: dName.trim(), price: Number(dPrice), categoryId: Number(dCat) };
       if (dDesc.trim()) body.description = dDesc.trim();
+      if (dImg.trim()) body.imageUrl = dImg.trim();
+      const vars = dVariants.split(",").map((s) => s.trim()).filter(Boolean).map((s) => { const [n, p] = s.split(":"); return { name: n.trim(), price: Number(p) || 0 }; });
+
+      const ao = dAdd.split(",").map((s) => s.trim()).filter(Boolean).map((s) => { const [n, p] = s.split(":"); return { name: n.trim(), price: Number(p) || 0 }; });
+
+      if (vars.length) body.variants = vars;
+      if (ao.length) body.addOns = ao;
       await api.post(`/vendor/outlets/${oid}/dishes`, body);
-      setDName(""); setDPrice(""); setDDesc(""); ok("Dish added"); load();
+      setDName(""); setDPrice(""); setDDesc(""); setDVariants(""); setDAdd(""); ok("Dish added"); load();
     } catch (e) { err(e); }
   }
   async function toggle(d: any) {
@@ -140,6 +162,9 @@ export default function VendorMenuPage() {
             <input placeholder="Dish name" value={dName} onChange={(e) => setDName(e.target.value)} />
             <input placeholder={"Price (\u20B9)"} value={dPrice} onChange={(e) => setDPrice(e.target.value)} />
             <input placeholder="Description (optional)" value={dDesc} onChange={(e) => setDDesc(e.target.value)} />
+            <input placeholder="Image URL (optional)" value={dImg} onChange={(e) => setDImg(e.target.value)} />
+            <input placeholder="Variants e.g. Small:199, Medium:299, Large:399" value={dVariants} onChange={(e) => setDVariants(e.target.value)} />
+            <input placeholder="Add-ons e.g. Extra cheese:20, Dip:10" value={dAdd} onChange={(e) => setDAdd(e.target.value)} />
             <button className="btn" onClick={addDish}>Add dish</button>
           </div>
         </div>
@@ -180,3 +205,6 @@ export default function VendorMenuPage() {
     </main>
   );
 }
+
+
+

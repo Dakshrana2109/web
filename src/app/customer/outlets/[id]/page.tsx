@@ -38,10 +38,12 @@ export default function OutletMenuPage() {
       .catch((e) => setMsg(JSON.stringify(e?.response?.data ?? e.message)));
   }, [id]);
 
+  const [sel, setSel] = useState<Record<number, string[]>>({});
+  const [variantSel, setVariantSel] = useState<Record<number, string>>({});
   async function add(dishId: number) {
     try {
       const cart = await api.post("/customer/carts", { outletId: Number(id) });
-      await api.post(`/customer/carts/${cart.data.id}/items`, { dishId, quantity: 1 });
+      await api.post(`/customer/carts/${cart.data.id}/items`, { dishId, quantity: 1, ...((sel[dishId] ?? []).length ? { addOns: sel[dishId] } : {}) });
       setAdded((a) => ({ ...a, [dishId]: (a[dishId] ?? 0) + 1 }));
       setMsg("");
     } catch (e: any) {
@@ -88,6 +90,36 @@ export default function OutletMenuPage() {
                   <div>
                     <h3>{d.name}</h3>
                     {d.description && <div className="muted">{d.description}</div>}
+
+                    {Array.isArray(d.variants) && d.variants.length > 0 && (
+                      <div style={{ marginTop: 6 }}>
+                        <select
+                          value={variantSel[d.id] ?? ""}
+                          onChange={(e) =>
+                            setVariantSel({ ...variantSel, [d.id]: e.target.value })
+                          }
+                        >
+                          <option value="">Choose variant</option>
+                          {d.variants.map((v:any) => (
+                            <option key={v.name} value={v.name}>
+                              {v.name} (?{v.price})
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    )}
+
+                    {Array.isArray(d.addOns) && d.addOns.length > 0 && (
+                      <div style={{ marginTop: 6 }}>
+                        {d.addOns.map((a: any) => (
+                          <label key={a.name} style={{ display: "block", fontSize: 13 }}>
+                            <input type="checkbox" style={{ width: "auto", marginRight: 6 }} checked={(sel[d.id] ?? []).includes(a.name)}
+                              onChange={() => { const cur = sel[d.id] ?? []; setSel({ ...sel, [d.id]: cur.includes(a.name) ? cur.filter((x) => x !== a.name) : [...cur, a.name] }); }} />
+                            {a.name} (+{"\u20B9"}{String(a.price)})
+                          </label>
+                        ))}
+                      </div>
+                    )}
                   </div>
                   <div className="row" style={{ flexWrap: "nowrap" }}>
                     <span className="mu-price">{R}{String(d.price)}</span>
@@ -109,3 +141,4 @@ export default function OutletMenuPage() {
     </main>
   );
 }
+

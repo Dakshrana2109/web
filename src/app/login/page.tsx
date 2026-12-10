@@ -39,8 +39,9 @@ export default function LoginPage() {
     try {
       const res = await api.post("/auth/login", { email, password });
 
-      localStorage.setItem("accessToken", res.data.accessToken);
-      localStorage.setItem("user", JSON.stringify(res.data.user));
+      sessionStorage.setItem("accessToken", res.data.accessToken);
+      sessionStorage.setItem("refreshToken", res.data.refreshToken);
+      sessionStorage.setItem("user", JSON.stringify(res.data.user));
 
       const role = res.data.user.role;
 
@@ -99,6 +100,7 @@ export default function LoginPage() {
           </div>
 
           <button className="go" onClick={login}>Login</button>
+          <div style={{ marginTop: 10, textAlign: "center", fontSize: 14 }}><a href="/forgot" style={{ color: "#e23744" }}>Forgot password?</a></div>
           <div style={{ marginTop: 14, textAlign: "center", fontSize: 14 }}>New here? <a href="/register" style={{ color: "#e23744", fontWeight: 700, textDecoration: "none" }}>Create account</a></div>
           {message && <div className="err">{message}</div>}
 

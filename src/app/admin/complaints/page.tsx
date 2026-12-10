@@ -35,6 +35,7 @@ export default function ComplaintsPage() {
         <>
           <button onClick={() => reply(r.id)}>Reply</button>
           {r.status !== "ESCALATED" && <button onClick={() => act(r.id, "escalate")}>Escalate</button>}
+          <button onClick={() => { let id = 0; try { id = JSON.parse(sessionStorage.getItem("user") || "{}").id; } catch {} act(r.id, "assign", { assigneeId: id }); }}>Assign to me</button>
           <button onClick={() => act(r.id, "resolve")}>Resolve</button>
         </>
       )} />

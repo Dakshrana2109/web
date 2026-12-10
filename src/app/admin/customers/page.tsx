@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { api } from "@/shared/api/client";
 
 export default function CustomersPage() {
@@ -30,7 +30,7 @@ export default function CustomersPage() {
           <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Orders</th><th>Spent</th><th>Status</th><th></th></tr></thead>
           <tbody>
             {shown.map((r) => (
-              <>
+              <Fragment key={r.id}>
                 <tr key={r.id}>
                   <td>#{r.id}</td><td><b>{r.name}</b></td><td>{r.email}</td><td>{r.phone ?? "-"}</td>
                   <td>{r.orders}</td><td>{R}{Number(r.spent).toLocaleString("en-IN")}</td><td>{r.status}</td>
@@ -48,7 +48,7 @@ export default function CustomersPage() {
                     ))}
                   </td></tr>
                 )}
-              </>
+              </Fragment>
             ))}
           </tbody>
         </table>

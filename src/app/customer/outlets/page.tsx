@@ -63,6 +63,7 @@ export default function CustomerOutletsPage() {
       <div className="grid">
         {outlets.map((o) => (
           <Link key={o.id} href={`/customer/outlets/${o.id}`} className="card">
+            {o.photos?.[0] && <img src={o.photos[0]} alt="" style={{ width: "100%", height: 130, objectFit: "cover", borderRadius: 10, marginBottom: 8 }} />}
             <h3 style={{ margin: 0 }}>{o.name}</h3>
             <p className="muted">{o.cuisine} - {o.address}</p>
             <p className="muted">
