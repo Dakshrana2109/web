@@ -10,8 +10,8 @@ body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif}
 .lg .left{flex:1;background:linear-gradient(135deg,#e23744,#ff8a5c);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:60px}
 .lg .left h1{font-size:44px;margin:0 0 12px}
 .lg .left p{font-size:18px;opacity:.92;max-width:420px}
-.lg .right{flex:1;display:flex;align-items:center;justify-content:center;background:#f4f5f8;padding:24px}
-.lg .box{width:100%;max-width:380px;background:#fff;border-radius:18px;padding:32px;box-shadow:0 10px 40px rgba(20,25,50,.12)}
+.lg .right{flex:1;display:flex;align-items:center;justify-content:center;background:#ffffff;padding:24px}
+.lg .box{width:100%;max-width:380px;background:#fff;border-radius:18px;padding:32px;box-shadow:0 16px 45px rgba(120,45,45,.13);border:1px solid rgba(226,55,68,.08)}
 .lg h2{margin:0 0 4px;font-size:26px;color:#1f2330}
 .lg .sub{color:#7b8090;margin:0 0 20px;font-size:14px}
 .lg label{display:block;font-size:13px;font-weight:600;color:#444;margin:12px 0 4px}

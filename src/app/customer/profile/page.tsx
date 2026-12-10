@@ -44,11 +44,11 @@ export default function ProfilePage() {
       <h1>My Profile</h1>
       {msg && <div className={bad ? "msg err" : "msg"}>{msg}</div>}
       <div className="card">
-        <div className="row">
+        <div className="row profile-main-row">
           <div style={{ width: 64, height: 64, borderRadius: "50%", background: "linear-gradient(135deg,#e23744,#ff8a5c)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28, fontWeight: 800, overflow: "hidden" }}>
             {p.avatarUrl ? <img src={p.avatarUrl} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : (p.name || "?").charAt(0).toUpperCase()}
           </div>
-          <div style={{ flex: 1, minWidth: 220 }}>
+          <div className="profile-details" style={{ flex: 1, minWidth: 0 }}>
             <input style={{ width: "100%" }} placeholder="Name" value={p.name} onChange={(e) => setP({ ...p, name: e.target.value })} />
             <input style={{ width: "100%" }} placeholder="Phone" value={p.phone} onChange={(e) => setP({ ...p, phone: e.target.value })} />
             <input style={{ width: "100%" }} placeholder="Avatar image URL (optional)" value={p.avatarUrl} onChange={(e) => setP({ ...p, avatarUrl: e.target.value })} />

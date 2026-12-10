@@ -51,6 +51,8 @@ export default function VendorMenuPage() {
   const [dAdd, setDAdd] = useState("");
   const [dVariants, setDVariants] = useState("");
   const [dCat, setDCat] = useState("");
+  const [editingImage, setEditingImage] = useState<number | null>(null);
+  const [editImageUrl, setEditImageUrl] = useState("");
   const [msg, setMsg] = useState("");
   const [bad, setBad] = useState(false);
 
@@ -107,6 +109,18 @@ export default function VendorMenuPage() {
       setDName(""); setDPrice(""); setDDesc(""); setDVariants(""); setDAdd(""); ok("Dish added"); load();
     } catch (e) { err(e); }
   }
+  async function saveImage(d: any) {
+    try {
+      await api.patch(`/vendor/outlets/${oid}/dishes/${d.id}`, {
+        imageUrl: editImageUrl.trim() || null
+      });
+      setEditingImage(null);
+      setEditImageUrl("");
+      ok("Dish image updated");
+      load();
+    } catch (e) { err(e); }
+  }
+
   async function toggle(d: any) {
     try { await api.patch(`/vendor/outlets/${oid}/dishes/${d.id}`, { isAvailable: !d.isAvailable }); load(); } catch (e) { err(e); }
   }
@@ -191,6 +205,24 @@ export default function VendorMenuPage() {
               {d.description && <div className="muted">{d.description}</div>}
               <div className="mn-price">{"\u20B9"}{String(d.price)}</div>
             </div>
+            {editingImage === d.id ? (
+              <div style={{ padding: "0 14px 12px" }}>
+                <input
+                  placeholder="Paste image URL"
+                  value={editImageUrl}
+                  onChange={(e) => setEditImageUrl(e.target.value)}
+                  style={{ width: "100%", marginBottom: 8 }}
+                />
+                <div style={{ display: "flex", gap: 8 }}>
+                  <button className="btn" onClick={() => saveImage(d)}>Save image</button>
+                  <button className="btn" onClick={() => { setEditingImage(null); setEditImageUrl(""); }}>Cancel</button>
+                </div>
+              </div>
+            ) : (
+              <div style={{ padding: "0 14px 12px" }}>
+                <button className="btn" onClick={() => { setEditingImage(d.id); setEditImageUrl(d.imageUrl ?? ""); }}>Edit image</button>
+              </div>
+            )}
             <div className="mn-foot">
               <label className="sw" title={d.isAvailable ? "Available" : "Hidden"}>
                 <input type="checkbox" checked={!!d.isAvailable} onChange={() => toggle(d)} />

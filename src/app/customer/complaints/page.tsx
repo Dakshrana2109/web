@@ -73,7 +73,7 @@ export default function ComplaintsPage() {
                 </div>
               ))}
               {open.status !== "RESOLVED" && (
-                <div>
+                <div className="complaint-reply-row">
                   <input style={{ width: "70%" }} placeholder="Write a reply" value={reply} onChange={(e) => setReply(e.target.value)} />
                   <button className="btn sm" onClick={send}>Send</button>
                 </div>
